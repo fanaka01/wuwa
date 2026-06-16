@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wuthering Waves | Open World Action RPG</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+            <i class="fas fa-waveform"></i> Wuthering Waves
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link active" href="index.html">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link" href="karakter.html">Karakter</a></li>
+                <li class="nav-item"><a class="nav-link" href="#gameplay">Gameplay</a></li>
+                <li class="nav-item"><a class="nav-link" href="#news">Berita</a></li>
+            </ul>
+            <button id="darkModeToggle" class="btn btn-outline-light btn-sm">
+                <i class="fas fa-moon"></i>
+            </button>
+            <div id="authButtons" class="ms-3">
+                <div class="spinner-border spinner-border-sm text-light" role="status" style="width: 20px; height: 20px;">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="container hero-content">
+        <h1><i class="fas fa-waveform"></i> Wuthering Waves</h1>
+        <p>Open world action RPG dengan pertarungan cepat, eksplorasi bebas, dan cerita yang mendalam.<br>
+        Selamat datang di dunia yang dipenuhi gelombang misterius dan petualangan tak terbatas.</p>
+        <a href="karakter.html" class="btn btn-primary btn-lg">Mulai Petualangan →</a>
+    </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features">
+    <div class="container">
+        <div class="section-title">
+            <h2>Kenapa Harus Main?</h2>
+            <p>Pengalaman gaming yang berbeda dari yang lain</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-fist-raised"></i>
+                    </div>
+                    <h4>Pertarungan Cepat</h4>
+                    <p>Sistem combat dinamis dengan dodge, parry, dan combo keren yang memuaskan.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe-asia"></i>
+                    </div>
+                    <h4>Open World Bebas</h4>
+                    <p>Jelajahi dunia seluas 60km² tanpa batas stamina. Panjat, terbang, dan gunakan grappling hook!</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-dragon"></i>
+                    </div>
+                    <h4>Echo System</h4>
+                    <p>Kalahkan monster dan tangkap kekuatan mereka untuk membantumu bertarung.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GAMEPLAY SECTION -->
+<section id="gameplay" class="gameplay">
+    <div class="container">
+        <div class="section-title">
+            <h2>Gameplay</h2>
+            <p>Rasakan sensasi pertarungan epik</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="gameplay-card">
+                    <div class="gameplay-img">
+                        <img src="img/war.jpeg" alt="Combat">
+                    </div>
+                    <div class="gameplay-info">
+                        <h4>⚔️ Dynamic Combat</h4>
+                        <p>Sistem pertarungan yang cepat dan responsif dengan efek visual memukau.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="gameplay-card">
+                    <div class="gameplay-img">
+                        <img src="img/map.jpeg" alt="Explore">
+                    </div>
+                    <div class="gameplay-info">
+                        <h4>🗺️ Free Exploration</h4>
+                        <p>Eksplorasi dunia terbuka tanpa batasan stamina.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="gameplay-card">
+                    <div class="gameplay-img">
+                        <img src="img/echo.jpeg" alt="Echo">
+                    </div>
+                    <div class="gameplay-info">
+                        <h4>🦄 Echo System</h4>
+                        <p>Kumpulkan dan gunakan kekuatan monster yang dikalahkan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CHARACTER SHOWCASE -->
+<section class="characters">
+    <div class="container">
+        <div class="section-title">
+            <h2>Resonator Populer</h2>
+            <p>Karakter favorit para pemain</p>
+        </div>
+        <div class="char-slider">
+            <div class="char-item">
+                <img src="img/jinshi.jpg" alt="Jinhsi">
+                <p>Jinhsi</p>
+            </div>
+            <div class="char-item">
+                <img src="img/Changli.jpg" alt="Changli">
+                <p>Changli</p>
+            </div>
+            <div class="char-item">
+                <img src="img/Camellya.jpg" alt="Camellya">
+                <p>Camellya</p>
+            </div>
+            <div class="char-item">
+                <img src="img/jiyan.jpg" alt="Jiyan">
+                <p>Jiyan</p>
+            </div>
+            <div class="char-item">
+                <img src="img/yinlin.jpeg" alt="Yinlin">
+                <p>Yinlin</p>
+            </div>
+            <div class="char-item">
+                <img src="img/shorekeeper.jpg" alt="Shorekeeper">
+                <p>Shorekeeper</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NEWS SECTION -->
+<section id="news" class="news">
+    <div class="container">
+        <div class="section-title">
+            <h2>Berita Terbaru</h2>
+            <p>Update dan event terbaru dari Wuthering Waves</p>
+        </div>
+        
+        <div class="news-tabs text-center mb-4">
+            <button class="news-tab active" data-category="all">Semua</button>
+            <button class="news-tab" data-category="update">Update</button>
+            <button class="news-tab" data-category="event">Event</button>
+            <button class="news-tab" data-category="announcement">Pengumuman</button>
+        </div>
+        
+        <div class="row g-4" id="newsContainer">
+            <div class="col-12 text-center text-white">Memuat berita...</div>
+        </div>
+    </div>
+</section>
+
+<script>
+// Load berita dari database
+async function loadNewsFromDB() {
+    try {
+        const response = await fetch('admin/news_api.php');
+        const news = await response.json();
+        
+        const container = document.getElementById('newsContainer');
+        
+        if (news.length === 0) {
+            container.innerHTML = '<div class="col-12 text-center text-white">Belum ada berita</div>';
+            return;
+        }
+        
+        container.innerHTML = news.map(article => `
+            <div class="col-md-4 news-item" data-category="${article.category}">
+                <div class="news-card">
+                    <div class="news-date">${formatDate(article.created_at)}</div>
+                    <h4>${article.title}</h4>
+                    <p>${article.content.substring(0, 100)}${article.content.length > 100 ? '...' : ''}</p>
+                    <small class="text-secondary">By ${article.author}</small><br>
+                    <a href="#" class="read-more">Baca Selengkapnya →</a>
+                </div>
+            </div>
+        `).join('');
+        
+        // Filter berita berdasarkan tab
+        const tabs = document.querySelectorAll('.news-tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                tabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                const category = this.dataset.category;
+                document.querySelectorAll('.news-item').forEach(item => {
+                    if (category === 'all' || item.dataset.category === category) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+    } catch (error) {
+        console.error('Error:', error);
+        document.getElementById('newsContainer').innerHTML = '<div class="col-12 text-center text-white">Gagal memuat berita</div>';
+    }
+}
+
+function formatDate(dateString) {
+    const options = { day: 'numeric', month: 'long', year: 'numeric' };
+    return new Date(dateString).toLocaleDateString('id-ID', options);
+}
+
+document.addEventListener('DOMContentLoaded', loadNewsFromDB);
+</script>
+
+<!-- COMMENT SECTION -->
+<section class="comments">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <h3 class="text-center mb-4 text-white">💬 Komentar Pengunjung</h3>
+                <form id="commentForm" class="mb-4">
+                    <div class="mb-3">
+                        <input type="text" id="commentName" class="form-control" placeholder="Nama Anda" required>
+                    </div>
+                    <div class="mb-3">
+                        <textarea id="commentText" class="form-control" rows="3" placeholder="Komentar Anda..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Kirim Komentar</button>
+                </form>
+                <div id="commentList">
+                    <div class="comment-card">
+                        <div class="comment-author">Admin</div>
+                        <div class="comment-date">2 hari yang lalu</div>
+                        <div class="comment-text">Selamat datang di website fan page Wuthering Waves! 🎮</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DOWNLOAD SECTION -->
+<section class="download">
+    <div class="container">
+        <h2>Mulai Petualanganmu Sekarang!</h2>
+        <p>Download Wuthering Waves gratis di platform favoritmu</p>
+        <div>
+            <a href="" class="btn-download"><i class="fab fa-windows me-2"></i> Windows</a>
+            <a href="#" class="btn-download"><i class="fab fa-apple me-2"></i> iOS</a>
+            <a href="#" class="btn-download"><i class="fab fa-android me-2"></i> Android</a>
+            <a href="#" class="btn-download"><i class="fab fa-playstation me-2"></i> PS5</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <p class="mb-0">© 2026 Wuthering Waves Fan Website | Tidak terafiliasi dengan Kuro Games</p>
+        <small>Wuthering Waves adalah trademark dari Kuro Games.</small>
+    </div>
+</footer>
+
+<!-- SCROLL TOP BUTTON -->
+<button id="scrollTop" class="scroll-top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/script.js"></script>
+
+</body>
+</html>

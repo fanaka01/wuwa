@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semua Karakter - Wuthering Waves</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f0f1f;
+            overflow-x: hidden;
+        }
+        /* NAVBAR */
+        .navbar {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        .navbar-brand {
+            font-size: 1.5rem;
+            color: #fff !important;
+        }
+        .navbar-brand i {
+            color: #00d4ff;
+        }
+        .nav-link {
+            color: #fff !important;
+            margin: 0 15px;
+            transition: 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #00d4ff !important;
+        }
+        /* HERO KARAKTER */
+        .char-hero {
+            background: linear-gradient(135deg, #0a0a2a, #1a1a4a);
+            padding: 120px 0 60px;
+            text-align: center;
+        }
+        .char-hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 20px;
+        }
+        .char-hero h1 i {
+            color: #00d4ff;
+        }
+        .char-hero p {
+            color: #bbb;
+            font-size: 1.1rem;
+        }
+        .search-box {
+            max-width: 500px;
+            margin: 30px auto 0;
+        }
+        .search-box .input-group {
+            background: rgba(255,255,255,0.1);
+            border-radius: 50px;
+            overflow: hidden;
+        }
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 12px 20px;
+        }
+        .search-box input:focus {
+            box-shadow: none;
+            background: rgba(255,255,255,0.05);
+        }
+        .search-box input::placeholder {
+            color: #888;
+        }
+        .search-box .input-group-text {
+            background: transparent;
+            border: none;
+            color: #00d4ff;
+        }
+        /* FILTER BUTTONS */
+        .filter-section {
+            padding: 30px 0;
+            background: #0a0a1a;
+            position: sticky;
+            top: 70px;
+            z-index: 99;
+        }
+        .filter-btn {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            margin: 5px;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: #00d4ff;
+            color: #0a0a2a;
+        }
+        .char-list {
+            padding: 40px 0;
+        }
+        .karakter-card {
+            margin-bottom: 30px;
+            display: block;
+        }
+        .karakter-card.hide {
+            display: none;
+        }
+        .karakter-card-inner {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.3s;
+            height: 100%;
+            position: relative;
+        }
+        .karakter-card-inner:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .karakter-img {
+            position: relative;
+            overflow: hidden;
+            height: 250px;
+            cursor: pointer;
+        }
+        .karakter-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+        .element-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: white;
+        }
+        .element-badge.spectro { background: #9b59b6; }
+        .element-badge.aero { background: #1abc9c; }
+        .element-badge.electro { background: #f1c40f; color: #333; }
+        .element-badge.fusion { background: #e74c3c; }
+        .element-badge.glacio { background: #3498db; }
+        .element-badge.havoc { background: #8e44ad; }
+        .rarity-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            background: rgba(0,0,0,0.7);
+            color: #ffd700;
+        }
+        .karakter-info {
+            padding: 20px;
+        }
+        .karakter-info h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        .karakter-info .subtitle {
+            color: #00d4ff;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+        .karakter-info .description {
+            color: #bbb;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        .role-tag {
+            display: inline-block;
+            background: rgba(255,215,0,0.2);
+            color: #ffd700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .btn-fav {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(0,0,0,0.6);
+            border: none;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 10;
+        }
+        .btn-fav:hover {
+            background: #ff4757;
+            transform: scale(1.1);
+        }
+        .btn-fav.active {
+            background: #ff4757;
+        }
+        /* MODAL ZOOM */
+        .zoom-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        .zoom-modal.active {
+            display: flex;
+        }
+        .zoom-modal img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+        .zoom-modal .close-zoom {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-size: 50px;
+            color: white;
+            cursor: pointer;
+        }
+        .zoom-modal .close-zoom:hover {
+            color: #00d4ff;
+        }
+        .zoom-modal .karakter-name {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: rgba(0,0,0,0.5);
+            padding: 10px;
+        }
+        /* FOOTER */
+        .footer {
+            background: #050510;
+            padding: 40px 0;
+            text-align: center;
+            color: #888;
+            margin-top: 40px;
+        }
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #00d4ff;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: none;
+            transition: 0.3s;
+            z-index: 1000;
+        }
+        .scroll-top:hover {
+            background: #0066ff;
+        }
+        @media (max-width: 768px) {
+            .char-hero h1 { font-size: 2rem; }
+            .filter-btn { padding: 5px 12px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+            <i class="fas fa-waveform"></i> Wuthering Waves
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link active" href="karakter.html">Karakter</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#gameplay">Gameplay</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#news">Berita</a></li>
+            </ul>
+            <button id="darkModeToggle" class="btn btn-outline-light btn-sm">
+                <i class="fas fa-moon"></i>
+            </button>
+            <div id="authButtons" class="ms-3">
+                <div class="spinner-border spinner-border-sm text-light" role="status" style="width: 20px; height: 20px;">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO KARAKTER -->
+<section class="char-hero">
+    <div class="container">
+        <h1><i class="fas fa-users"></i> All Resonators</h1>
+        <p>Temukan semua karakter yang tersedia di Wuthering Waves</p>
+        <p class="text-secondary">Total: 47+ Karakter | 5★ Limited | 4★ Standard</p>
+        <div class="search-box">
+            <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-search"></i></span>
+                <input type="text" id="searchCharacter" class="form-control" placeholder="Cari karakter...">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FILTER BUTTONS -->
+<section class="filter-section">
+    <div class="container">
+        <div class="text-center">
+            <button class="filter-btn active" data-filter="all">Semua</button>
+            <button class="filter-btn" data-filter="spectro">Spectro</button>
+            <button class="filter-btn" data-filter="aero">Aero</button>
+            <button class="filter-btn" data-filter="electro">Electro</button>
+            <button class="filter-btn" data-filter="fusion">Fusion</button>
+            <button class="filter-btn" data-filter="glacio">Glacio</button>
+            <button class="filter-btn" data-filter="havoc">Havoc</button>
+        </div>
+        <div class="text-center mt-3">
+            <button class="filter-btn" data-filter="5star">★ 5-Star</button>
+            <button class="filter-btn" data-filter="4star">★ 4-Star</button>
+        </div>
+    </div>
+</section>
+
+<!-- LIST KARAKTER -->
+<section class="char-list">
+    <div class="container">
+        <div class="row" id="karakterContainer"></div>
+    </div>
+</section>
+
+<!-- MODAL ZOOM -->
+<div id="zoomModal" class="zoom-modal" onclick="closeZoom()">
+    <span class="close-zoom">&times;</span>
+    <img id="zoomImage" src="" alt="Zoom">
+    <div id="zoomName" class="karakter-name"></div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <p class="mb-0">© 2026 Wuthering Waves Fan Website | Tidak terafiliasi dengan Kuro Games</p>
+        <small>Wuthering Waves adalah trademark dari Kuro Games.</small>
+    </div>
+</footer>
+
+<button id="scrollTop" class="scroll-top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// ========================================
+// DATA KARAKTER LENGKAP
+// ========================================
+
+const karakterData = [
+    // MAIN CHARACTER
+    { nama: "Rover (Spectro)", element: "spectro", rarity: "5star", subtitle: "Protagonist • Sword", desc: "Karakter utama dengan elemen Spectro. Mampu mengontrol waktu.", role: "Main DPS", img: "img/spectro.jpeg" },
+    { nama: "Rover (Havoc)", element: "havoc", rarity: "5star", subtitle: "Protagonist • Sword", desc: "Karakter utama dengan elemen Havoc. Damage tinggi.", role: "Main DPS", img: "img/havoc.jpeg" },
+    // STANDARD 5★
+    { nama: "Calcharo", element: "electro", rarity: "5star", subtitle: "Ghost Hounds • Broadblade", desc: "Pemimpin mercenary dengan serangan Electro.", role: "Main DPS", img: "img/calcaro.jpg" },
+    { nama: "Encore", element: "fusion", rarity: "5star", subtitle: "Black Shores • Rectifier", desc: "Gadis ceria dengan boneka Wooly.", role: "Main DPS", img: "img/encore.jpg" },
+    { nama: "Jianxin", element: "aero", rarity: "5star", subtitle: "Taoist Monk • Gauntlets", desc: "Master seni bela diri dengan shield.", role: "Support", img: "img/JIANXIN (鉴心) (1).jpg" },
+    { nama: "Lingyang", element: "glacio", rarity: "5star", subtitle: "Liondancer • Gauntlets", desc: "Penari singa dengan gerakan lincah.", role: "Main DPS", img: "img/lingyang.jpg" },
+    { nama: "Verina", element: "spectro", rarity: "5star", subtitle: "Plant Breeder • Rectifier", desc: "Pencinta tanaman dengan healing terbaik.", role: "Healer", img: "img/verina.jpg" },
+    // LIMITED 5★
+    { nama: "Jiyan", element: "aero", rarity: "5star", subtitle: "General • Broadblade", desc: "Jenderal yang bisa memanggil naga.", role: "Main DPS", img: "img/jiyan.jpg" },
+    { nama: "Yinlin", element: "electro", rarity: "5star", subtitle: "Patroller • Rectifier", desc: "Patroli dengan boneka Zapstring.", role: "Sub-DPS", img: "img/yinlin.jpeg" },
+    { nama: "Jinhsi", element: "spectro", rarity: "5star", subtitle: "Magistrate • Broadblade", desc: "Pemimpin Jinzhou dengan kekuatan naga.", role: "Main DPS", img: "img/jinshi.jpg" },
+    { nama: "Changli", element: "fusion", rarity: "5star", subtitle: "Mentor • Sword", desc: "Mentor elegan dengan serangan Fusion.", role: "DPS", img: "img/Changli.jpg" },
+    { nama: "Camellya", element: "havoc", rarity: "5star", subtitle: "Black Shores • Sword", desc: "Misterius dengan damage Havoc besar.", role: "Main DPS", img: "img/Camellya.jpg" },
+    { nama: "Xiangli Yao", element: "electro", rarity: "5star", subtitle: "Scientist • Gauntlets", desc: "Ilmuwan jenius dengan sarung tangan Electro.", role: "Main DPS", img: "img/xiangli.jpg" },
+    { nama: "Zhezhi", element: "glacio", rarity: "5star", subtitle: "Artist • Rectifier", desc: "Seniman dengan kuas ajaib.", role: "Sub-DPS", img: "img/zhezhi.jpg" },
+    { nama: "Shorekeeper", element: "spectro", rarity: "5star", subtitle: "Guardian • Rectifier", desc: "Penjaga misterius dengan healing terbaik.", role: "Healer", img: "img/shorekeeper.jpg" },
+    { nama: "Carlotta", element: "glacio", rarity: "5star", subtitle: "Noble • Sword", desc: "Bangsawan dengan pedang es.", role: "Main DPS", img: "img/carlotta.jpg" },
+    { nama: "Brant", element: "fusion", rarity: "5star", subtitle: "Captain • Sword", desc: "Kapten dengan shield dan healing.", role: "DPS", img: "img/brant.jpg" },
+    { nama: "Roccia", element: "havoc", rarity: "5star", subtitle: "Performer • Gauntlets", desc: "Penghibur dengan damage Havoc.", role: "Sub-DPS", img: "img/Roccia.jpg" },
+    { nama: "Phoebe", element: "spectro", rarity: "5star", subtitle: "Mage • Rectifier", desc: "Penyihir cahaya dengan buff tim.", role: "Buffer", img: "img/Phoebe.jpg" },
+    { nama: "Zani", element: "spectro", rarity: "5star", subtitle: "Warrior • Broadblade", desc: "Pendekar dengan pedang lebar.", role: "Main DPS", img: "img/zani.jpg" },
+    { nama: "Cantarella", element: "havoc", rarity: "5star", subtitle: "Siren • Rectifier", desc: "Penyihir dengan lagu mematikan.", role: "Support", img: "img/Cantarella.jpg" },
+    { nama: "Cartethyia", element: "aero", rarity: "5star", subtitle: "Wind Dancer • Sword", desc: "Penari angin dengan serangan Aero.", role: "Main DPS", img: "img/carte.jpg" },
+    { nama: "Lupa", element: "fusion", rarity: "5star", subtitle: "Wolf Knight • Broadblade", desc: "Ksatria serigala dengan api.", role: "Main DPS", img: "img/Lupa.jpg" },
+    { nama: "Augusta", element: "electro", rarity: "5star", subtitle: "Storm Empress • Broadblade", desc: "Permaisuri badai dengan petir.", role: "Main DPS", img: "img/augusta.jpg" },
+    { nama: "Phrolova", element: "havoc", rarity: "5star", subtitle: "Fractsidus • Rectifier", desc: "Misterius dari Fractsidus.", role: "Main DPS", img: "img/Phrolova.jpg" },
+
+
+    // Lahai-Roi Characters
+    { nama: "Luuk Herssen", element: "spectro", rarity: "5star", subtitle: "Lahai-Roi • Gauntlets", desc: "Karakter dari wilayah Lahai-Roi dengan sarung tangan Spectro yang kuat dan mematikan.", role: "Main DPS", img: "img/Luuk Herssen.jpg" },
+    { nama: "Lynae", element: "spectro", rarity: "5star", subtitle: "Lahai-Roi • Pistol", desc: "Penembak jitu dari Lahai-Roi dengan pistol Spectro yang akurat dan mematikan.", role: "DPS / Sub-DPS", img: "img/Lynae.jpg" },
+    { nama: "Mornye", element: "fusion", rarity: "5star", subtitle: "Lahai-Roi • Broadblade", desc: "Pendekar dari Lahai-Roi dengan api yang membakar dan tak terpadamkan.", role: "Support", img: "img/mornye.jpg" },
+    { nama: "Sigrika", element: "aero", rarity: "5star", subtitle: "Lahai-Roi • Gauntlets", desc: "Petinju angin dengan serangan Aero beruntun yang cepat dan mematikan.", role: "Main DPS", img: "img/sigrika.jpg" },
+    
+    // Frostlands & Others
+    { nama: "Aemeath", element: "fusion", rarity: "5star", subtitle: "Exostrider Pilot • Sword", desc: "Natural Resonator Fusion dari Frostlands. Bergabung dengan Exostrider raksasa untuk melindungi yang dicintai.", role: "Main DPS", img: "img/Aemeath.jpg" },
+    { nama: "Hiyuki", element: "glacio", rarity: "5star", subtitle: "Blizzard Warrior • Sword", desc: "Pendekar es dengan serangan Glacio yang membekukan musuh di medan perang.", role: "Main DPS", img: "img/hiyuki.jpg" },
+    { nama: "Danina", element: "fusion", rarity: "5star", subtitle: "Lazy Scholar • Rectifier", desc: "Mahasiswa dengan kemampuan Concerto cepat dan crowd control yang baik.", role: "Sub-DPS / Support", img: "img/denia.jpg" },
+    { nama: "Iuno", element: "aero", rarity: "5star", subtitle: "Wind Dancer • Gauntlets", desc: "Karakter Aero dengan sarung tangan. Serangan cepat dan kemampuan sub-DPS yang solid.", role: "Sub-DPS", img: "img/Iuno.jpg" },
+    { nama: "Galbrena", element: "fusion", rarity: "5star", subtitle: "Dual Gunslinger • Pistols", desc: "Penembak jitu dengan dua pistol elemen Fusion. Damage besar dari jarak jauh.", role: "Main DPS", img: "img/galbrena.jpg" },
+    { nama: "Ciaccona", element: "aero", rarity: "5star", subtitle: "Wind Musician • Pistol", desc: "Musisi angin dengan pistol Aero. Memberikan buff Aero Erosion pada tim.", role: "Sub-DPS / Buffer", img: "img/ciaccona.jpg" },
+    { nama: "Chisa", element: "havoc", rarity: "5star", subtitle: "Dark Knight • Broadblade", desc: "Ksatria gelap dengan pedang lebar Havoc. Bisa berperan sebagai DPS utama.", role: "DPS / Dual-DPS", img: "img/chisa.jpg" },
+    { nama: "Qiuyuan", element: "aero", rarity: "5star", subtitle: "Autumn Warrior • Sword", desc: "Pendekar musim gugur dengan serangan Aero yang elegan dan mematikan.", role: "Main DPS", img: "img/Qiuyuan.jpg" },
+    { nama: "Lucilla", element: "electro", rarity: "5star", subtitle: "Lightning Archer • Bow", desc: "Pemanah Electro yang akan datang di versi 3.2. Karakter 5★ dengan senjata bow.", role: "Main DPS", img: "img/lucilla.jpg" },
+    
+    // Collaboration Characters (Cyberpunk Edgerunners)
+    { nama: "Lucy (Collab)", element: "spectro", rarity: "5star", subtitle: "Cyberpunk Edgerunners • ??", desc: "Karakter kolaborasi dengan Cyberpunk Edgerunners. Akan hadir di versi 3.4.", role: "??", img: "img/lucy.jpg" },
+    { nama: "Rebecca (Collab)", element: "electro", rarity: "5star", subtitle: "Cyberpunk Edgerunners • ??", desc: "Karakter kolaborasi dengan Cyberpunk Edgerunners. Akan hadir di versi 3.4.", role: "??", img: "img/rebecca.jpg" }
+];
+
+
+
+// ===== ZOOM FUNCTION =====
+function openZoom(imgSrc, nama) {
+    document.getElementById('zoomImage').src = imgSrc;
+    document.getElementById('zoomName').innerHTML = nama;
+    document.getElementById('zoomModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeZoom() {
+    document.getElementById('zoomModal').classList.remove('active');
+    document.body.style.overflow = 'auto';
+}
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeZoom();
+});
+
+// ===== RENDER KARAKTER =====
+function renderKarakter() {
+    const container = document.getElementById('karakterContainer');
+    container.innerHTML = karakterData.map(k => `
+        <div class="col-md-4 karakter-card" data-element="${k.element}" data-rarity="${k.rarity}" data-nama="${k.nama.toLowerCase()}">
+            <div class="karakter-card-inner">
+                <div class="karakter-img" onclick="openZoom('${k.img}', '${k.nama}')">
+                    <img src="${k.img}" alt="${k.nama}" onerror="this.src='https://via.placeholder.com/300x250/1a1a3a/fff?text=${k.nama}'">
+                    <div class="element-badge ${k.element}">${k.element}</div>
+                    <div class="rarity-badge">${k.rarity === '5star' ? '★★★★★' : '★★★★'}</div>
+                    <button class="btn-fav" data-karakter="${k.nama}" onclick="event.stopPropagation()">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+                <div class="karakter-info">
+                    <h3>${k.nama}</h3>
+                    <div class="subtitle">${k.subtitle}</div>
+                    <div class="description">${k.desc}</div>
+                    <div class="role-tag">${k.role}</div>
+                </div>
+            </div>
+        </div>
+    `).join('');
+    initFavoriteButtons();
+}
+
+// ===== FAVORITE =====
+function initFavoriteButtons() {
+    let favorites = JSON.parse(localStorage.getItem('wuwa_favorites') || '[]');
+    document.querySelectorAll('.btn-fav').forEach(btn => {
+        const nama = btn.dataset.karakter;
+        if (favorites.includes(nama)) {
+            btn.classList.add('active');
+            btn.innerHTML = '<i class="fas fa-heart"></i>';
+        }
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const namaChar = this.dataset.karakter;
+            let favs = JSON.parse(localStorage.getItem('wuwa_favorites') || '[]');
+            if (favs.includes(namaChar)) {
+                favs = favs.filter(f => f !== namaChar);
+                this.classList.remove('active');
+                this.innerHTML = '<i class="far fa-heart"></i>';
+            } else {
+                favs.push(namaChar);
+                this.classList.add('active');
+                this.innerHTML = '<i class="fas fa-heart"></i>';
+            }
+            localStorage.setItem('wuwa_favorites', JSON.stringify(favs));
+        });
+    });
+}
+
+// ===== FILTER & SEARCH =====
+function initFilters() {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const searchInput = document.getElementById('searchCharacter');
+    
+    function filter() {
+        const active = document.querySelector('.filter-btn.active').dataset.filter;
+        const search = searchInput.value.toLowerCase();
+        document.querySelectorAll('.karakter-card').forEach(card => {
+            const matchFilter = active === 'all' || card.dataset.element === active || card.dataset.rarity === active;
+            const matchSearch = card.dataset.nama.includes(search);
+            card.classList.toggle('hide', !(matchFilter && matchSearch));
+        });
+    }
+    
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            filter();
+        });
+    });
+    searchInput.addEventListener('keyup', filter);
+}
+
+// ===== SCROLL TOP =====
+function initScrollTop() {
+    const btn = document.getElementById('scrollTop');
+    window.addEventListener('scroll', () => {
+        btn.style.display = window.scrollY > 300 ? 'block' : 'none';
+    });
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+// ===== DARK MODE =====
+function initDarkMode() {
+    const btn = document.getElementById('darkModeToggle');
+    let dark = false;
+    btn.addEventListener('click', () => {
+        dark = !dark;
+        document.body.style.background = dark ? '#0a0a1a' : '';
+        document.body.style.color = dark ? 'white' : '';
+        btn.innerHTML = dark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    });
+}
+
+// ===== CEK LOGIN =====
+async function checkLogin() {
+    try {
+        const res = await fetch('auth/check_login.php');
+        const data = await res.json();
+        const authDiv = document.getElementById('authButtons');
+        if (data.logged_in) {
+            authDiv.innerHTML = `<div class="dropdown"><button class="btn btn-outline-light dropdown-toggle" data-bs-toggle="dropdown"><i class="fas fa-user"></i> ${data.username}</button><ul class="dropdown-menu"><li><a class="dropdown-item" href="dashboard.php">Dashboard</a></li><li><a class="dropdown-item text-danger" href="auth/logout.php">Logout</a></li></ul></div>`;
+        } else {
+            authDiv.innerHTML = `<a href="auth/login.php" class="btn btn-outline-light btn-sm me-2">Login</a><a href="auth/register.php" class="btn btn-primary btn-sm">Daftar</a>`;
+        }
+    } catch(e) { console.log(e); }
+}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+    renderKarakter();
+    initFilters();
+    initScrollTop();
+    initDarkMode();
+    checkLogin();
+});
+</script>
+
+</body>
+</html>
